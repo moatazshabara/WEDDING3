@@ -1,63 +1,67 @@
+/* خطوط الخط العربي الأصلي (لو ما اشتغلتش يستخدم Aref Ruqaa تلقائيًا) */
+@font-face{font-family:"AREF";src:url("https://www.farha-invitations.com/media/fonts/2026/09/DTHULUTH-II-1.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"DIWANY";src:url("https://www.farha-invitations.com/media/fonts/2026/09/Diwani_Letter.ttf") format("truetype");font-display:swap}
+
 :root{
-  --bg:#fff1db; --text:#654b2d; --gold:#b58a4a; --gold-dark:#87602d; --brown:#765a37;
+  --bg:#fff1db; --text:#654b2d; --gold:#b58a4a; --brown:#765a37;
   --card:linear-gradient(145deg,rgba(255,253,248,.96),rgba(246,234,211,.92));
   --font-head:"Aref Ruqaa","Amiri",serif;
   --font-body:"Tajawal","Cairo",Tahoma,sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:auto}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);direction:rtl;overflow-x:hidden;
-  padding-bottom:env(safe-area-inset-bottom,0)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);direction:rtl;overflow-x:hidden}
+img,video{max-width:100%}
 [hidden]{display:none!important}
 b{font-weight:700}
 
-/* شاشة الفتح */
-.intro{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;text-align:center;
-  background:radial-gradient(circle at 50% 30%,#fff8e8,#f3dfba 70%,#d9b27a);transition:opacity .6s ease,visibility .6s}
+/* ===== مقدمة الظرف ===== */
+.intro{position:fixed;inset:0;z-index:100;overflow:hidden;background:radial-gradient(circle at 50% 30%,#fff8e8,#f3dfba 70%,#d9b27a);
+  transition:opacity .8s ease,visibility .8s}
 .intro.out{opacity:0;visibility:hidden}
-.intro-names{font-family:var(--font-head);font-size:clamp(44px,13vw,72px);color:var(--brown);line-height:1.3}
-.intro-names span{color:var(--gold);font-size:.6em;margin:0 8px}
-.intro-sub{margin:6px 0 28px;font-size:18px;color:#8a6a3d}
+.intro-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.intro-btn{position:absolute;left:50%;top:calc(50% + 27.59vh);transform:translate(-50%,-50%);z-index:2;border:0;background:none;
+  font:700 23px/1.4 "Aref Ruqaa",serif;color:#3f2d0d;cursor:pointer;padding:14px 22px;white-space:nowrap;
+  text-shadow:0 0 14px rgba(255,248,230,.9);animation:pulse 1.8s ease-in-out infinite}
+.intro-btn[hidden]{display:none}
+@keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.07);opacity:.75}}
 
-/* أزرار */
-.btn{display:inline-block;min-height:50px;padding:12px 30px;border:1px solid rgba(139,98,43,.55);border-radius:18px;
+/* ===== أزرار ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 30px;border:1px solid rgba(139,98,43,.55);border-radius:18px;
   background:linear-gradient(135deg,#c9a363,#a97a3c);color:#fffaf0;font:700 16px var(--font-body);text-decoration:none;
-  cursor:pointer;box-shadow:0 7px 18px rgba(111,73,30,.16);position:relative;overflow:hidden;line-height:1.6}
+  cursor:pointer;box-shadow:0 7px 18px rgba(111,73,30,.16);line-height:1.6}
 .btn:active{transform:scale(.985)}
-.btn.block{display:block;width:100%}
+.btn.block{display:flex;width:100%}
 .btn.small{min-height:44px;padding:9px 22px;font-size:15px}
 
-/* الغلاف */
-.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden;
-  background:linear-gradient(160deg,#f6e6c4,#d9b27a 60%,#a97a3c)}
+/* ===== الغلاف ===== */
+.hero{position:relative;height:100vh;height:100svh;overflow:hidden;background:linear-gradient(160deg,#f6e6c4,#e3c58f)}
 .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero-veil{position:absolute;inset:0;background:rgba(40,25,5,.28)}
-.hero-content{position:relative;z-index:2;text-align:center;color:#fff;padding:20px;text-shadow:0 2px 12px rgba(0,0,0,.45)}
-.hero-title{font-family:"Reem Kufi",var(--font-body);font-size:clamp(28px,8vw,44px);color:#ffe9b8;margin-bottom:6px}
-.hero-name{font-family:var(--font-head);font-size:clamp(60px,20vw,110px);line-height:1.15;color:#fff3d6}
-.hero-and{font-size:clamp(24px,7vw,36px);color:#ffe9b8;margin:-4px 0}
-.hero-date{margin-top:18px;font:600 clamp(16px,4.6vw,22px) "Cairo",sans-serif;letter-spacing:1px}
-.scroll-hint{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom,0));left:50%;transform:translateX(-50%);
-  z-index:2;color:#fff;font-size:30px;animation:bob 1.6s ease-in-out infinite}
-@keyframes bob{50%{transform:translate(-50%,8px)}}
+.ht{position:absolute;left:calc(50% + var(--x));top:calc(50% + var(--y));transform:translate(-50%,-50%);z-index:2;white-space:nowrap;
+  color:#99670f;text-align:center;line-height:1.2}
+.ht-title{font:400 clamp(34px,9vw,69px) "DIWANY","Aref Ruqaa",serif}
+.ht-name{font:400 clamp(44px,11.2vw,85px) "AREF","Aref Ruqaa",serif}
+.ht-and{font:400 clamp(20px,4.6vw,35px) "Aref Ruqaa",serif}
+.ht-date{font:600 clamp(16px,3.95vw,30px) "Cairo",sans-serif}
 
-/* فاصل */
+/* ===== فاصل ===== */
 .divider{display:flex;align-items:center;justify-content:center;gap:10px;height:72px}
 .divider span{width:82px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
 .divider span:last-child{background:linear-gradient(90deg,var(--gold),transparent)}
 .divider i{width:11px;height:11px;border:1px solid var(--gold);transform:rotate(45deg);background:rgba(181,138,74,.35)}
 
-/* الأقسام */
+/* ===== الأقسام ===== */
 .sec{max-width:430px;margin:0 auto;padding:28px 18px;text-align:center}
 .sec-title{margin:0 0 8px;font:700 32px/1.35 var(--font-head);color:var(--brown)}
 .sub{margin:4px 0 16px;font-size:16px;color:#9a7848;font-weight:500}
 .text{font-size:19px;line-height:2;margin:10px 0}
 .text.small{font-size:16px;color:#7b5d39}
 .venue{font:700 24px/1.6 var(--font-head);color:#8e6929;margin:6px 0}
+.venue-img{display:block;width:81%;max-width:340px;height:auto;margin:14px auto}
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s ease}
 .reveal.in{opacity:1;transform:none}
 
-/* بطاقات التاريخ */
+/* ===== التاريخ ===== */
 .date-cards{display:flex;justify-content:center;gap:9px}
 .date-wrap{width:31.5%;max-width:112px}
 .date-card{position:relative;height:126px;border-radius:16px;overflow:hidden;display:flex;align-items:center;justify-content:center;
@@ -70,17 +74,14 @@ b{font-weight:700}
 .date-card.done{animation:pop .7s ease}
 @keyframes pop{45%{transform:scale(1.06)}}
 
-/* الجدول الزمني */
+/* ===== الجدول الزمني ===== */
 .timeline{position:relative;margin:34px auto 0;max-width:390px;padding:10px 0;direction:ltr}
 .tl-line{position:absolute;left:50%;top:0;bottom:0;width:1px;margin-left:-.5px;
   background:linear-gradient(to bottom,rgba(181,138,74,.4),var(--gold) 6%,var(--gold) 94%,rgba(181,138,74,.4))}
-.tl-item{display:grid;grid-template-columns:1fr 46px 1fr;align-items:center;min-height:112px}
-.tl-text{direction:rtl;text-align:center;padding:0 14px}
-.tl-item .tl-text{grid-column:1;grid-row:1}
-.tl-item .tl-gap{grid-column:2;grid-row:1}
-.tl-item .tl-empty{grid-column:3;grid-row:1}
-.tl-item.alt .tl-empty{grid-column:1}
-.tl-item.alt .tl-text{grid-column:3}
+.tl-item{display:grid;grid-template-columns:1fr 46px 1fr;align-items:center;min-height:125px}
+.tl-text{direction:rtl;text-align:center;padding:0 10px}
+.tl-img{display:flex;align-items:center;justify-content:center}
+.tl-img img{display:block;width:100%;max-width:125px;height:125px;object-fit:contain}
 .tl-time{font:700 22px/1.25 var(--font-head);color:#7b5d39;margin-bottom:6px;white-space:nowrap}
 .tl-label{font-size:16px;font-weight:600;color:#725234}
 .tl-runner{position:absolute;left:50%;top:0;z-index:5;width:40px;height:40px;margin:-20px 0 0 -20px;pointer-events:none;will-change:transform}
@@ -88,18 +89,18 @@ b{font-weight:700}
   background:radial-gradient(circle,#d7b273 0 22%,#fff4dc 23% 40%,#f3dfba 41% 100%);border:1.5px solid #a97939;
   box-shadow:0 0 0 5px rgba(181,138,74,.18)}
 
-/* العد التنازلي */
+/* ===== العد التنازلي ===== */
 .count-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;direction:rtl}
 .count-card{height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:17px;
   border:1px solid rgba(181,138,74,.58);background:var(--card);box-shadow:0 7px 18px rgba(112,78,38,.07),inset 0 1px 0 rgba(255,255,255,.92)}
 .count-card b{font:700 28px/1 var(--font-head);color:#75552f}
 .count-card span{margin-top:8px;font-size:14px;font-weight:600;color:#9b7543}
 
-/* الخريطة */
+/* ===== الخريطة ===== */
 .map-box{width:100%;height:230px;margin:16px auto 18px;border-radius:20px;overflow:hidden;border:1px solid rgba(181,138,74,.5);box-shadow:0 12px 32px rgba(100,69,31,.1)}
 .map-box iframe{width:100%;height:100%;border:0;display:block}
 
-/* النموذج */
+/* ===== النموذج ===== */
 .card{border:1px solid rgba(181,138,74,.42);border-radius:28px;background:var(--card);box-shadow:0 12px 32px rgba(100,69,31,.08),inset 0 1px 0 rgba(255,255,255,.9)}
 .form{display:flex;flex-direction:column;gap:14px;padding:24px 18px 20px;text-align:right}
 .field{display:flex;flex-direction:column;gap:6px;font-weight:600;color:#76583a;font-size:15px}
@@ -116,22 +117,32 @@ b{font-weight:700}
 .choices input:checked+em{border-color:var(--gold);background:linear-gradient(145deg,#fffaf0,#f2dfbb);color:#694a2b;box-shadow:0 5px 14px rgba(120,82,35,.1)}
 .form-msg{margin:0;text-align:center;font-weight:600;color:#6d8a3d}
 
-/* الختام */
-.ending{padding:70px 24px 50px;text-align:center;max-width:430px;margin:0 auto}
+/* ===== الختام (خلفية صورة) ===== */
+.ending{background-size:cover;background-position:center;background-repeat:no-repeat;padding:clamp(120px,30vw,200px) 24px}
+.ending-in{max-width:340px;margin:0 auto;text-align:center}
 .end-title{font:700 31px/1.4 var(--font-head);color:var(--brown);margin:0}
 .end-orn{color:var(--gold);font-size:20px;margin:12px 0 22px}
-.end-msg{font-size:18px;line-height:1.9;margin:0}
+.end-msg{font-size:18px;line-height:1.9;margin:0;color:#654b2d}
+.end-msg.second{font-size:17px;margin-top:26px;color:#735537}
 .end-final{font:700 25px/1.4 var(--font-head);color:#866333;margin:28px 0 0}
-.end-names{font:700 30px/1.4 var(--font-head);color:#76532e;margin:20px 0 0}
+.end-names{font:700 30px/1.4 var(--font-head);color:#76532e;margin:18px 0 0}
 
-/* الفوتر */
-.footer{text-align:center;padding:26px 18px calc(30px + env(safe-area-inset-bottom,0));border-top:1px solid rgba(181,138,74,.35);
-  background:rgba(232,217,190,.35);font-size:15px;color:#7b5d39}
-.footer p{margin:0 0 12px}
+/* ===== الفوتر ===== */
+.brand{position:relative;overflow:hidden;background-size:cover;background-position:center;text-align:center;
+  padding:28px 18px calc(36px + env(safe-area-inset-bottom,0));color:#6b4f2c;font-size:15px}
+.brand>*{position:relative;z-index:2}
+.brand p{margin:0 0 12px;font-weight:600}
+.brand-logo{display:block;width:30%;max-width:150px;margin:0 auto 14px}
+.btn.wa{background:linear-gradient(135deg,#2fd873,#1fae55);border-color:#18924a}
+.glass{position:absolute!important;inset:0;overflow:hidden;pointer-events:none;z-index:1!important}
+.glass .beam{position:absolute;top:-50%;left:-80%;width:55%;height:200%;transform:rotate(14deg);filter:blur(6px);
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.05) 22%,rgba(255,255,255,.38) 45%,rgba(255,244,211,.26) 53%,rgba(255,255,255,.08) 68%,rgba(255,255,255,0));
+  animation:beam 4.2s linear infinite}
+@keyframes beam{0%{left:-80%;opacity:0}12%{opacity:1}78%{opacity:1}100%{left:135%;opacity:0}}
 
-/* أزرار عائمة */
+/* ===== أزرار عائمة ===== */
 .fab{position:fixed;z-index:50;width:46px;height:46px;border-radius:50%;border:1px solid rgba(139,98,43,.5);
-  background:linear-gradient(135deg,#c9a363,#a97a3c);color:#fffaf0;font-size:20px;cursor:pointer;box-shadow:0 6px 16px rgba(60,40,10,.3);
+  background:linear-gradient(135deg,#c9a363,#a97a3c);color:#fffaf0;font-size:19px;cursor:pointer;box-shadow:0 6px 16px rgba(60,40,10,.3);
   display:flex;align-items:center;justify-content:center;padding:0}
 .fab-music{bottom:calc(18px + env(safe-area-inset-bottom,0));left:16px}
 .fab-scroll{bottom:calc(74px + env(safe-area-inset-bottom,0));left:16px}
@@ -140,8 +151,8 @@ b{font-weight:700}
 
 @media (prefers-reduced-motion:reduce){
   .reveal{opacity:1;transform:none;transition:none}
-  .scroll-hint,.fab-music.playing{animation:none}
+  .fab-music.playing,.intro-btn{animation:none}
 }
 @media (max-width:370px){
   .sec-title{font-size:28px}.tl-time{font-size:19px}.tl-label{font-size:14.5px}.count-card b{font-size:24px}
-}
+  }
