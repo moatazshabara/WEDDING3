@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حفل زفاف معتز &amp; إسراء</title>
+<meta name="description" content="بانتظار حضوركم — حفل زفاف معتز وإسراء، ١٤ يناير ٢٠٢٧">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="حفل زفاف معتز &amp; إسراء">
+<meta property="og:description" content="بانتظار حضوركم">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700&family=Reem+Kufi:wght@400;600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- شاشة الفتح (ضرورية لتشغيل الموسيقى لأن المتصفح يمنع التشغيل التلقائي) -->
+<div id="intro" class="intro">
+  <div class="intro-box">
+    <div class="intro-names">معتز <span>&amp;</span> إسراء</div>
+    <p class="intro-sub">دعوة لحضور حفل زفافنا</p>
+    <button id="openBtn" class="btn" type="button">اضغط لفتح الدعوة</button>
+  </div>
+</div>
+
+<main id="invite" class="invite" hidden>
+
+  <!-- الغلاف -->
+  <section class="hero">
+    <video id="heroVideo" class="hero-video" muted loop playsinline preload="auto"></video>
+    <div class="hero-veil"></div>
+    <div class="hero-content">
+      <div class="hero-title">حفل زفاف</div>
+      <div class="hero-name">معتز</div>
+      <div class="hero-and">و</div>
+      <div class="hero-name">إسراء</div>
+      <div class="hero-date">١٤ يناير ٢٠٢٧</div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true">⌄</div>
+  </section>
+
+  <div class="divider" aria-hidden="true"><span></span><i></i><span></span></div>
+
+  <!-- نص الدعوة -->
+  <section class="sec reveal">
+    <h2 class="sec-title">دعوة زفاف</h2>
+    <p class="text">
+      يتشرف الأستاذ <b>عوض</b> والأستاذ <b>محمد</b><br>
+      بدعوتكم لحضور حفل زفاف<br>
+      نجل الأستاذ عوض <b>معتز</b><br>
+      وكريمة الأستاذ محمد <b>إسراء</b>
+    </p>
+  </section>
+
+  <div class="divider" aria-hidden="true"><span></span><i></i><span></span></div>
+
+  <!-- التاريخ (امسح لإظهاره) -->
+  <section class="sec reveal">
+    <h2 class="sec-title">التاريخ</h2>
+    <p class="sub">✦ امسح لإظهار التاريخ ✦</p>
+    <div class="date-cards">
+      <div class="date-wrap">
+        <div class="date-card"><div class="date-val">١٤</div><canvas class="scratch"></canvas></div>
+        <div class="date-lbl">اليوم</div>
+      </div>
+      <div class="date-wrap">
+        <div class="date-card"><div class="date-val month">يناير</div><canvas class="scratch"></canvas></div>
+        <div class="date-lbl">الشهر</div>
+      </div>
+      <div class="date-wrap">
+        <div class="date-card"><div class="date-val">٢٠٢٧</div><canvas class="scratch"></canvas></div>
+        <div class="date-lbl">السنة</div>
+      </div>
+    </div>
+    <p class="text small">الخميس ١٤ يناير ٢٠٢٧ — الساعة ٧:٠٠ مساءً</p>
+  </section>
+
+  <div class="divider" aria-hidden="true"><span></span><i></i><span></span></div>
+
+  <!-- الجدول الزمني (عدّل الأوقات حسب برنامجكم) -->
+  <section class="sec reveal">
+    <h2 class="sec-title">الجدول الزمني للزفاف</h2>
+    <div class="timeline" id="timeline">
+      <div class="tl-line"></div>
+      <div class="tl-runner" id="tlRunner"><span></span></div>
+
+      <div class="tl-item">
+        <div class="tl-text"><div class="tl-time">٧:٠٠ مساءً</div><div class="tl-label">وصول الضيوف</div></div>
+        <div class="tl-gap"></div><div class="tl-empty"></div>
+      </div>
+      <div class="tl-item alt">
+        <div class="tl-empty"></div><div class="tl-gap"></div>
+        <div class="tl-text"><div class="tl-time">٧:٣٠ مساءً</div><div class="tl-label">دخول العروسين</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-text"><div class="tl-time">٨:٣٠ مساءً</div><div class="tl-label">افتتاح البوفيه</div></div>
+        <div class="tl-gap"></div><div class="tl-empty"></div>
+      </div>
+      <div class="tl-item alt">
+        <div class="tl-empty"></div><div class="tl-gap"></div>
+        <div class="tl-text"><div class="tl-time">١٠:٠٠ مساءً</div><div class="tl-label">لتبدأ المتعة</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true"><span></span><i></i><span></span></div>
+
+  <!-- العد التنازلي -->
+  <section class="sec reveal">
+    <h2 class="sec-title">العد التنازلي</h2>
+    <p class="sub">حتى نلتقي في يومنا المميز</p>
+    <div class="count-grid" id="countdown">
+      <div class="count-card"><b id="cdDays">٠٠</b><span>يوم</span></div>
+      <div class="count-card"><b id="cdHours">٠٠</b><span>ساعة</span></div>
+      <div class="count-card"><b id="cdMinutes">٠٠</b><span>دقيقة</span></div>
+      <div class="count-card"><b id="cdSeconds">٠٠</b><span>ثانية</span></div>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true"><span></span><i></i><span></span></div>
+
+  <!-- المكان -->
+  <section class="sec reveal">
+    <h2 class="sec-title">مكان الاحتفال</h2>
+    <p class="venue">نادي القوات المسلحة — قاعة «Marry me»</p>
+    <p class="text small">رأس البر، دمياط</p>
+    <div class="map-box"><iframe id="mapFrame" title="خريطة الموقع" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    <a id="mapBtn" class="btn" href="#" target="_blank" rel="noopener">الوصول للقاعة</a>
+  </section>
+
+  <div class="divider" aria-hidden="true"><span></span><i></i><span></span></div>
+
+  <!-- تأكيد الحضور -->
+  <section class="sec reveal" id="rsvp">
+    <h2 class="sec-title">هل ستشرفوننا؟</h2>
+    <p class="sub">نرجو تأكيد الحضور قبل الموعد بأسبوع.</p>
+    <form id="rsvpForm" class="card form" autocomplete="off">
+      <label class="field"><span>الاسم</span>
+        <input type="text" name="name" required maxlength="120" autocomplete="name">
+      </label>
+      <div class="field"><span>هل ستشرفوننا بحضوركم؟</span>
+        <div class="choices">
+          <label><input type="radio" name="status" value="attending" checked><em>سأحضر بكل سرور</em></label>
+          <label><input type="radio" name="status" value="declined"><em>أعتذر عن الحضور</em></label>
+        </div>
+      </div>
+      <label class="field"><span>تهنئة للعروسين</span>
+        <textarea name="message" rows="3" maxlength="600"></textarea>
+      </label>
+      <button type="submit" class="btn block">إرسال التأكيد</button>
+      <p id="rsvpMsg" class="form-msg" hidden>شكراً لكم — تم تجهيز ردكم، أكملوا الإرسال من واتساب.</p>
+    </form>
+  </section>
+
+  <!-- الختام -->
+  <section class="ending reveal">
+    <h2 class="end-title">شكرًا لمشاركتكم فرحتنا</h2>
+    <div class="end-orn" aria-hidden="true">✾</div>
+    <p class="end-msg">وجودكم معنا ودعواتكم الطيبة هما أجمل هدية لنا،<br>ومشاركتكم يومنا تجعل فرحتنا أجمل وأكمل.</p>
+    <p class="end-final">ننتظركم بكل حب</p>
+    <p class="end-names">معتز و إسراء</p>
+  </section>
+
+  <!-- الفوتر: دعوات رقمية مشابهة -->
+  <footer class="footer">
+    <p>تريد دعوة رقمية مثل هذه لمناسبتك؟</p>
+    <a id="footerWa" class="btn small" href="#" target="_blank" rel="noopener">تواصل معنا على واتساب</a>
+  </footer>
+</main>
+
+<!-- أزرار عائمة -->
+<button type="button" id="scrollBtn" class="fab fab-scroll" aria-label="تشغيل التمرير التلقائي" hidden>▶</button>
+<button type="button" id="musicBtn" class="fab fab-music" aria-label="تشغيل الموسيقى" hidden>♪</button>
+<audio id="bgMusic" loop preload="none"></audio>
+
+<noscript>هذه الدعوة تحتاج تفعيل JavaScript.</noscript>
+<script src="script.js"></script>
+</body>
+</html>
