@@ -1,20 +1,17 @@
 /* ============================================================
    إعدادات الدعوة — عدّل من هنا فقط
    ============================================================ */
+var BASE = "https://raw.githubusercontent.com/moatazshabara/WEDDING3/main/";
 var CONFIG = {
-  // موعد الحفل (مصر شتاءً UTC+2)
-  weddingDate: "2027-01-14T19:00:00+02:00",
-  // رقم واتساب لاستقبال تأكيد الحضور (بصيغة دولية بدون +)
-  rsvpPhone: "201011486211",
-  // رقم واتساب الفوتر (دعوات رقمية مشابهة)
-  footerPhone: "201011486211",
-  // مكان الحفل للخريطة
+  weddingDate: "2027-01-14T19:00:00+02:00",      // موعد الحفل (توقيت مصر شتاءً)
+  rsvpPhone: "201011486211",                      // واتساب استقبال تأكيد الحضور (دولي بدون +)
+  footerPhone: "201011486211",                    // واتساب الفوتر
   mapQuery: "نادي القوات المسلحة رأس البر دمياط",
-  // فيديو الغلاف والموسيقى (اتركهم "" لو مش عايزهم)
-  heroVideo: "https://raw.githubusercontent.com/moatazshabara/WEDDING3/main/Newbeautifulvideo.mp4",
-  music: "https://raw.githubusercontent.com/moatazshabara/WEDDING3/main/%D8%B2%D9%81%D9%87_%D8%B3%D9%85%D9%88%D8%A7_%D8%A8%D8%A7%D8%B3%D9%85_%D8%A7%D9%84%D9%84%D9%87.mp3",
-  // سرعة التمرير التلقائي (بكسل/ثانية)
-  scrollSpeed: 45
+  introVideo: BASE + "10fa4dfc-04c1-4e62-9d24-a045f82b0800.mp4",  // فيديو فتح الظرف
+  heroVideo: BASE + "Newbeautifulvideo.mp4",                       // فيديو الغلاف
+  music: BASE + "%D8%B2%D9%81%D9%87_%D8%B3%D9%85%D9%88%D8%A7_%D8%A8%D8%A7%D8%B3%D9%85_%D8%A7%D9%84%D9%84%D9%87.mp3",
+  scrollSpeed: 60,        // سرعة التمرير التلقائي (بكسل/ثانية)
+  scrollDelay: 2          // يبدأ التمرير التلقائي بعد الفتح بكام ثانية (0 = لا يبدأ تلقائيًا)
 };
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -24,12 +21,16 @@ document.addEventListener("DOMContentLoaded", function () {
   var AR = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
   function ar(n) { n = String(n); if (n.length < 2) n = "0" + n; return n.replace(/[0-9]/g, function (d) { return AR[+d]; }); }
 
-  var intro = $("intro"), invite = $("invite"), video = $("heroVideo"), audio = $("bgMusic");
+  var intro = $("intro"), introVideo = $("introVideo"), openBtn = $("openBtn");
+  var invite = $("invite"), heroVideo = $("heroVideo"), audio = $("bgMusic");
   var musicBtn = $("musicBtn"), scrollBtn = $("scrollBtn");
+  var introFailed = false;
 
-  /* ---------- الوسائط ---------- */
-  if (CONFIG.heroVideo) { video.src = CONFIG.heroVideo; video.addEventListener("error", function () { video.remove(); }); }
-  else { video.remove(); }
+  /* ---------- تجهيز الوسائط ---------- */
+  introVideo.addEventListener("error", function () { introFailed = true; });
+  introVideo.src = CONFIG.introVideo;
+  heroVideo.addEventListener("error", function () { heroVideo.style.display = "none"; });
+  heroVideo.src = CONFIG.heroVideo;
   if (CONFIG.music) audio.src = CONFIG.music; else musicBtn.remove();
 
   /* ---------- روابط الخريطة والواتساب ---------- */
@@ -39,10 +40,9 @@ document.addEventListener("DOMContentLoaded", function () {
   $("footerWa").href = "https://wa.me/" + CONFIG.footerPhone + "?text=" +
     encodeURIComponent("السلام عليكم، حابب أعرف تفاصيل الدعوات الرقمية");
 
-  /* ---------- فتح الدعوة ---------- */
-  var opened = false;
+  /* ---------- الموسيقى ---------- */
   function setMusic(on) {
-    if (!musicBtn || !audio.src) return;
+    if (!CONFIG.music) return;
     if (on) {
       var p = audio.play();
       if (p && p.catch) p.catch(function () { setMusic(false); });
@@ -54,17 +54,37 @@ document.addEventListener("DOMContentLoaded", function () {
       musicBtn.setAttribute("aria-label", "تشغيل الموسيقى");
     }
   }
-  $("openBtn").addEventListener("click", function () {
+  musicBtn.addEventListener("click", function () { setMusic(audio.paused); });
+
+  /* ---------- فتح الظرف ثم عرض الدعوة ---------- */
+  var started = false, opened = false;
+  openBtn.addEventListener("click", function () {
+    if (started) return; started = true;
+    openBtn.hidden = true;
+    if (CONFIG.music) { audio.load(); setMusic(true); }   // داخل نقرة المستخدم ليسمح المتصفح
+
+    if (introFailed) { openInvite(); return; }
+    var pr = introVideo.play();
+    if (pr && pr.catch) pr.catch(function () { openInvite(); });
+    introVideo.addEventListener("ended", openInvite);
+    introVideo.addEventListener("error", openInvite);
+    // أمان: لو الفيديو علّق أو طوّل
+    var d = isFinite(introVideo.duration) && introVideo.duration > 0 ? introVideo.duration : 12;
+    setTimeout(openInvite, Math.min(d + 1.5, 30) * 1000);
+  });
+
+  function openInvite() {
     if (opened) return; opened = true;
     invite.hidden = false;
-    musicBtn.hidden = !CONFIG.music; scrollBtn.hidden = false;
+    window.scrollTo(0, 0);
+    scrollBtn.hidden = false;
+    if (CONFIG.music) musicBtn.hidden = false;
     intro.classList.add("out");
-    setTimeout(function () { intro.remove(); }, 700);
-    if (video && video.play) { var vp = video.play(); if (vp && vp.catch) vp.catch(function () {}); }
-    if (CONFIG.music) { audio.load(); setMusic(true); }
+    setTimeout(function () { intro.remove(); }, 900);
+    var vp = heroVideo.play(); if (vp && vp.catch) vp.catch(function () {});
     setupReveal(); setupScratch(); updateRunner();
-  });
-  if (musicBtn) musicBtn.addEventListener("click", function () { setMusic(audio.paused); });
+    if (CONFIG.scrollDelay > 0 && !reduced) setTimeout(function () { if (!userTouched) setAuto(true); }, CONFIG.scrollDelay * 1000);
+  }
 
   /* ---------- ظهور الأقسام ---------- */
   function setupReveal() {
@@ -72,7 +92,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!("IntersectionObserver" in window) || reduced) { els.forEach(function (e) { e.classList.add("in"); }); return; }
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
-    }, { threshold: 0.08 });
+    }, { threshold: 0.05 });
     els.forEach(function (e) { io.observe(e); });
   }
 
@@ -157,7 +177,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   tick(); setInterval(tick, 1000);
 
-  /* ---------- تأكيد الحضور (يفتح واتساب برسالة جاهزة) ---------- */
+  /* ---------- تأكيد الحضور (واتساب برسالة جاهزة) ---------- */
   $("rsvpForm").addEventListener("submit", function (e) {
     e.preventDefault();
     var f = e.target, name = f.name.value.trim();
@@ -171,30 +191,38 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   /* ---------- التمرير التلقائي ---------- */
-  var auto = false, last = 0, acc = 0, arf = 0;
+  var auto = false, last = 0, pos = 0, arf = 0, userTouched = false;
+  function scroller() { return document.scrollingElement || document.documentElement; }
   function setAuto(on) {
-    auto = on; scrollBtn.textContent = on ? "❚❚" : "▶";
+    auto = on;
+    scrollBtn.textContent = on ? "❚❚" : "▶";
     scrollBtn.setAttribute("aria-label", on ? "إيقاف التمرير التلقائي" : "تشغيل التمرير التلقائي");
-    if (on) { last = 0; acc = 0; arf = requestAnimationFrame(step); } else if (arf) { cancelAnimationFrame(arf); arf = 0; }
+    if (arf) { cancelAnimationFrame(arf); arf = 0; }
+    if (on) { last = 0; pos = scroller().scrollTop; arf = requestAnimationFrame(step); }
   }
   function step(t) {
     if (!auto) return;
+    var el = scroller();
     if (last) {
-      acc += CONFIG.scrollSpeed * Math.min(t - last, 100) / 1000;
-      if (acc >= 1) { var px = Math.floor(acc); acc -= px; window.scrollBy(0, px); }
+      pos += CONFIG.scrollSpeed * Math.min(t - last, 100) / 1000;
+      el.scrollTop = pos;
+      window.scrollTo(0, pos);   // احتياطي لبعض المتصفحات
     }
     last = t;
-    var el = document.scrollingElement || document.documentElement;
     if (el.scrollTop + window.innerHeight >= el.scrollHeight - 2) { setAuto(false); return; }
     arf = requestAnimationFrame(step);
   }
-  scrollBtn.addEventListener("click", function () { setAuto(!auto); });
-  ["wheel", "touchstart", "keydown"].forEach(function (ev) {
-    window.addEventListener(ev, function () { if (auto) setAuto(false); }, { passive: true });
+  scrollBtn.addEventListener("click", function () { userTouched = true; setAuto(!auto); });
+  function userStop(e) {
+    if (e.target && e.target.closest && e.target.closest("#scrollBtn")) return;
+    userTouched = true;
+    if (auto) setAuto(false);
+  }
+  ["wheel", "touchstart", "mousedown", "keydown"].forEach(function (ev) {
+    window.addEventListener(ev, userStop, { passive: true });
   });
 
-  /* توقف الموسيقى عند إخفاء الصفحة */
   document.addEventListener("visibilitychange", function () {
-    if (document.hidden && audio && !audio.paused) { audio.pause(); musicBtn.classList.remove("playing"); }
+    if (document.hidden && !audio.paused) { audio.pause(); musicBtn.classList.remove("playing"); }
   });
 });
