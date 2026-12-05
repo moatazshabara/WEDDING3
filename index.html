@@ -1,11 +1,30 @@
-https://raw.githubusercontent.com/moatazshabara/WEDDING3/main/WhatsApp_Image_2026-08-31_at_1.28.33_PM-removebg-preview.webp
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-lang="ar" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حفل زفاف معتز &amp; إسراء</title>
+<meta name="description" content="بانتظار حضوركم — حفل زفاف معتز وإسراء، ١٤ يناير ٢٠٢٧">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="حفل زفاف معتز &amp; إسراء">
+<meta property="og:description" content="بانتظار حضوركم">
+<link rel="icon" href="https://raw.githubusercontent.com/moatazshabara/WEDDING3/main/WhatsApp_Image_2026-08-31_at_1.28.33_PM-removebg-preview.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Playfair+Display:wght@500;700&family=Reem+Kufi:wght@400;600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+<!-- أزرار اللغة والوضع (ظاهرة دائمًا) -->
+<button type="button" id="themeBtn" class="tg tg-theme" aria-label="تغيير الوضع">☾</button>
+<button type="button" id="langBtn" class="tg tg-lang" aria-label="تغيير اللغة">EN</button>
 
 <!-- مقدمة الظرف (فيديو الفتح) -->
 <div id="intro" class="intro">
   <video id="introVideo" class="intro-video" muted playsinline preload="auto"></video>
-  <button id="openBtn" class="intro-btn" type="button">اضغط لفتح الدعوة</button>
+  <button id="openBtn" class="intro-btn" type="button"><span class="lang-ar">اضغط لفتح الدعوة</span><span class="lang-en">Tap to open the invitation</span></button>
 </div>
 
 <main id="invite" class="invite" hidden>
@@ -13,84 +32,93 @@ https://raw.githubusercontent.com/moatazshabara/WEDDING3/main/WhatsApp_Image_202
   <!-- الغلاف: فيديو + الأسماء -->
   <section class="hero">
     <video id="heroVideo" class="hero-video" muted loop playsinline preload="auto"></video>
-    <div class="ht ht-title" style="--x:-0.52%;--y:-23.77%">حفل زفاف</div>
-    <div class="ht ht-name"  style="--x:13.01%;--y:-14.24%">معتز</div>
-    <div class="ht ht-and"   style="--x:-0.51%;--y:-13.59%">و</div>
-    <div class="ht ht-name"  style="--x:-14.63%;--y:-14.42%">إسراء</div>
-    <div class="ht ht-date"  style="--x:-0.26%;--y:-4.91%">14 يناير 2027</div>
+
+    <div class="ht ht-title lang-ar" style="--x:-0.52%;--y:-23.77%">حفل زفاف</div>
+    <div class="ht ht-name lang-ar"  style="--x:13.01%;--y:-14.24%">معتز</div>
+    <div class="ht ht-and lang-ar"   style="--x:-0.51%;--y:-13.59%">و</div>
+    <div class="ht ht-name lang-ar"  style="--x:-14.63%;--y:-14.42%">إسراء</div>
+    <div class="ht ht-date lang-ar"  style="--x:-0.26%;--y:-4.91%">14 يناير 2027</div>
+
+    <div class="ht ht-title-en lang-en" style="--x:0%;--y:-23.77%">The Wedding Celebration</div>
+    <div class="ht ht-name-en lang-en"  style="--x:-19%;--y:-14.3%">Moataz</div>
+    <div class="ht ht-and-en lang-en"   style="--x:0%;--y:-13.6%">&amp;</div>
+    <div class="ht ht-name-en lang-en"  style="--x:19%;--y:-14.3%">Israa</div>
+    <div class="ht ht-date-en lang-en"  style="--x:0%;--y:-4.91%">January 14, 2027</div>
   </section>
 
   <div class="divider" aria-hidden="true"><span></span><i></i><span></span></div>
 
+  <!-- سيكشن الكلام الأول -->
   <section class="s-quote reveal">
-  <div class="quote-line"></div>
-  <div class="quote-text"><span class="lang-ar">انعقد العهد بين قلبينا، وانطوت صفحةٌ من حياتنا، لتُفتح صفحةٌ جديدة، تُزهر أيامها بالمودة والرحمة، وتُظلّلها السكينة، ويجمعها الحب والوفاء.</span><span class="lang-en block">A promise was made between our hearts, and a new chapter begins — filled with love, mercy, peace, and a lifetime of togetherness.</span></div>
-  <div class="quote-ayah"><span class="lang-ar">﴿ وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾</span><span class="lang-en block">“And He placed between you affection and mercy.”</span></div>
-  <div class="quote-line"></div>
-  <!-- نص الدعوة -->
-<section class="s-families">
-  <div class="fam-ayah reveal"><span class="lang-ar"><span class="fam-ayah-title">قال تعالى</span>﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً﴾<span class="fam-ayah-ref">صدق الله العظيم</span></span><span class="lang-en block"><span class="fam-ayah-title">Allah Almighty says</span>“And among His signs is that He created for you spouses from among yourselves so that you may find tranquility in them; and He placed between you affection and mercy.”<span class="fam-ayah-ref">The Almighty has spoken the truth.</span></span></div>
+    <div class="quote-line"></div>
+    <div class="quote-text"><span class="lang-ar">انعقد العهد بين قلبينا، وانطوت صفحةٌ من حياتنا، لتُفتح صفحةٌ جديدة، تُزهر أيامها بالمودة والرحمة، وتُظلّلها السكينة، ويجمعها الحب والوفاء.</span><span class="lang-en block">A promise was made between our hearts, and a new chapter begins — filled with love, mercy, peace, and a lifetime of togetherness.</span></div>
+    <div class="quote-ayah"><span class="lang-ar">﴿ وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾</span><span class="lang-en block">“And He placed between you affection and mercy.”</span></div>
+    <div class="quote-line"></div>
+  </section>
 
-  <div class="fam-bismillah reveal wide"><span class="lang-ar">على ضفافِ الفرحِ، وتحتَ ظلالِ المودّةِ والرحمة،<br>وبقلوب تفيضُ حمدًا لله وشكراً على تمام نعمته،</span><span class="lang-en block">With hearts full of gratitude for God's blessings,<br>and beneath the shade of love, mercy, and joy,</span></div>
+  <!-- سيكشن دعوة العائلات -->
+  <section class="s-families">
+    <div class="fam-ayah reveal"><span class="lang-ar"><span class="fam-ayah-title">قال تعالى</span>﴿وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً﴾<span class="fam-ayah-ref">صدق الله العظيم</span></span><span class="lang-en block"><span class="fam-ayah-title">Allah Almighty says</span>“And among His signs is that He created for you spouses from among yourselves so that you may find tranquility in them; and He placed between you affection and mercy.”<span class="fam-ayah-ref">The Almighty has spoken the truth.</span></span></div>
 
-  <div class="fam-honor reveal"><span class="lang-ar">يتشرّف كلٌّ من</span><span class="lang-en">Together with their families</span></div>
+    <div class="fam-bismillah reveal wide"><span class="lang-ar">على ضفافِ الفرحِ، وتحتَ ظلالِ المودّةِ والرحمة،<br>وبقلوب تفيضُ حمدًا لله وشكراً على تمام نعمته،</span><span class="lang-en block">With hearts full of gratitude for God's blessings,<br>and beneath the shade of love, mercy, and joy,</span></div>
 
-  <div class="fam-row reveal">
-    <div class="fam-block"><span class="fam-name"><span class="lang-ar">الأستاذ عوض<br>(والد العريس)</span><span class="lang-en block">Mr. Awad<br>(Groom's Father)</span></span></div>
-    <span class="fam-amp">&amp;</span>
-    <div class="fam-block"><span class="fam-name"><span class="lang-ar">الأستاذ محمد<br>(والد العروسة)</span><span class="lang-en block">Mr. Mohamed<br>(Bride's Father)</span></span></div>
-  </div>
+    <div class="fam-honor reveal"><span class="lang-ar">يتشرّف كلٌّ من</span><span class="lang-en">Together with their families</span></div>
 
-  <div class="fam-divider-line reveal"></div>
+    <div class="fam-row reveal">
+      <div class="fam-block"><span class="fam-name"><span class="lang-ar">الأستاذ عوض<br>(والد العريس)</span><span class="lang-en block">Mr. Awad<br>(Groom's Father)</span></span></div>
+      <span class="fam-amp">&amp;</span>
+      <div class="fam-block"><span class="fam-name"><span class="lang-ar">الأستاذ محمد<br>(والد العروسة)</span><span class="lang-en block">Mr. Mohamed<br>(Bride's Father)</span></span></div>
+    </div>
 
-  <div class="fam-invite-text reveal wide"><span class="lang-ar">بدعوتكم لمشاركتهم بهجة أفراحهم، وإضاءة ليالي السرور بحضوركم الكريم، وذلك بمناسبة زفاف</span><span class="lang-en block">request the pleasure of your presence as they celebrate the wedding of</span></div>
+    <div class="fam-divider-line reveal"></div>
 
-  <div class="fam-couple reveal">
-    <div class="fam-couple-block"><span class="fam-couple-role"><span class="lang-ar">المهندس</span><span class="lang-en">Engineer</span></span><span class="fam-couple-name"><span class="lang-ar">معتز</span><span class="lang-en">Moataz</span></span></div>
-    <span class="fam-couple-amp">&amp;</span>
-    <div class="fam-couple-block"><span class="fam-couple-role"><span class="lang-ar">المهندسة</span><span class="lang-en">Engineer</span></span><span class="fam-couple-name"><span class="lang-ar">إسراء</span><span class="lang-en">Israa</span></span></div>
-  </div>
+    <div class="fam-invite-text reveal wide"><span class="lang-ar">بدعوتكم لمشاركتهم بهجة أفراحهم، وإضاءة ليالي السرور بحضوركم الكريم، وذلك بمناسبة زفاف</span><span class="lang-en block">request the pleasure of your presence as they celebrate the wedding of</span></div>
 
-  <div style="height:18px"></div>
+    <div class="fam-couple reveal">
+      <div class="fam-couple-block"><span class="fam-couple-role"><span class="lang-ar">المهندس</span><span class="lang-en">Engineer</span></span><span class="fam-couple-name"><span class="lang-ar">معتز</span><span class="lang-en">Moataz</span></span></div>
+      <span class="fam-couple-amp">&amp;</span>
+      <div class="fam-couple-block"><span class="fam-couple-role"><span class="lang-ar">المهندسة</span><span class="lang-en">Engineer</span></span><span class="fam-couple-name"><span class="lang-ar">إسراء</span><span class="lang-en">Israa</span></span></div>
+    </div>
 
-  <div class="fam-invite-text reveal wide"><span class="lang-ar">فحضوركم البهي زينة المناسبة وبهجتها، ومشاركتكم نبضُ الفرحِ واكتمالُ المسرّة،<br>وبكم تزداد الليالي ألقاً وإشراقًا، وتطيب اللحظات أنساً ومحبة.</span><span class="lang-en block">Your gracious presence will make this celebration even more beautiful, and your company will complete our joy and happiness.</span></div>
+    <div style="height:18px"></div>
 
-  <div class="fam-bismillah reveal wide small"><span class="lang-ar">نسأل الله أن يبارك لهما، ويبارك عليهما، ويجمع بينهما على خير ووئام، ويجعل حياتهما عامرة بالمودّة والرحمة والسعادة.</span><span class="lang-en block">May God bless them, bless their union, and fill their life together with love, mercy, harmony, and happiness.</span></div>
+    <div class="fam-invite-text reveal wide"><span class="lang-ar">فحضوركم البهي زينة المناسبة وبهجتها، ومشاركتكم نبضُ الفرحِ واكتمالُ المسرّة،<br>وبكم تزداد الليالي ألقاً وإشراقًا، وتطيب اللحظات أنساً ومحبة.</span><span class="lang-en block">Your gracious presence will make this celebration even more beautiful, and your company will complete our joy and happiness.</span></div>
 
-  <div class="fam-honor reveal" style="margin-top:24px"><span class="lang-ar">حضوركم يشرفنا… وفرحتنا تكتمل بكم</span><span class="lang-en">Your presence honors us… and completes our joy.</span></div>
+    <div class="fam-bismillah reveal wide small"><span class="lang-ar">نسأل الله أن يبارك لهما، ويبارك عليهما، ويجمع بينهما على خير ووئام، ويجعل حياتهما عامرة بالمودّة والرحمة والسعادة.</span><span class="lang-en block">May God bless them, bless their union, and fill their life together with love, mercy, harmony, and happiness.</span></div>
 
-  <div class="wl-separator reveal"><svg viewBox="0 0 200 24"><use href="#sep" /></svg></div>
-</section>
+    <div class="fam-honor reveal" style="margin-top:24px"><span class="lang-ar">حضوركم يشرفنا… وفرحتنا تكتمل بكم</span><span class="lang-en">Your presence honors us… and completes our joy.</span></div>
 
+    <div class="wl-separator reveal"><svg viewBox="0 0 200 24" aria-hidden="true"><line x1="10" y1="12" x2="86" y2="12" stroke="currentColor" stroke-width="1"/><path d="M100 4 L108 12 L100 20 L92 12 Z" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="100" cy="12" r="1.8" fill="currentColor"/><line x1="114" y1="12" x2="190" y2="12" stroke="currentColor" stroke-width="1"/></svg></div>
+  </section>
 
   <div class="divider" aria-hidden="true"><span></span><i></i><span></span></div>
 
   <!-- التاريخ (امسح لإظهاره) -->
   <section class="sec reveal">
-    <h2 class="sec-title">التاريخ</h2>
-    <p class="sub">✦ امسح لإظهار التاريخ ✦</p>
+    <h2 class="sec-title"><span class="lang-ar">التاريخ</span><span class="lang-en">Date</span></h2>
+    <p class="sub"><span class="lang-ar">✦ امسح لإظهار التاريخ ✦</span><span class="lang-en">✦ Scratch to reveal the date ✦</span></p>
     <div class="date-cards">
       <div class="date-wrap">
-        <div class="date-card"><div class="date-val">١٤</div><canvas class="scratch"></canvas></div>
-        <div class="date-lbl">اليوم</div>
+        <div class="date-card"><div class="date-val"><span class="lang-ar">١٤</span><span class="lang-en">14</span></div><canvas class="scratch"></canvas></div>
+        <div class="date-lbl"><span class="lang-ar">اليوم</span><span class="lang-en">Day</span></div>
       </div>
       <div class="date-wrap">
-        <div class="date-card"><div class="date-val month">يناير</div><canvas class="scratch"></canvas></div>
-        <div class="date-lbl">الشهر</div>
+        <div class="date-card"><div class="date-val month"><span class="lang-ar">يناير</span><span class="lang-en">January</span></div><canvas class="scratch"></canvas></div>
+        <div class="date-lbl"><span class="lang-ar">الشهر</span><span class="lang-en">Month</span></div>
       </div>
       <div class="date-wrap">
-        <div class="date-card"><div class="date-val">٢٠٢٧</div><canvas class="scratch"></canvas></div>
-        <div class="date-lbl">السنة</div>
+        <div class="date-card"><div class="date-val"><span class="lang-ar">٢٠٢٧</span><span class="lang-en">2027</span></div><canvas class="scratch"></canvas></div>
+        <div class="date-lbl"><span class="lang-ar">السنة</span><span class="lang-en">Year</span></div>
       </div>
     </div>
-    <p class="text small">الخميس ١٤ يناير ٢٠٢٧ — الساعة ٧:٠٠ مساءً</p>
+    <p class="text small"><span class="lang-ar">الخميس ١٤ يناير ٢٠٢٧ — الساعة ٧:٠٠ مساءً</span><span class="lang-en">Thursday, January 14, 2027 — 7:00 PM</span></p>
   </section>
 
   <div class="divider" aria-hidden="true"><span></span><i></i><span></span></div>
 
-  <!-- الجدول الزمني: الصور على الجانب المقابل للنص (عدّل الأوقات) -->
+  <!-- الجدول الزمني (عدّل الأوقات) -->
   <section class="sec reveal">
-    <h2 class="sec-title">الجدول الزمني للزفاف</h2>
+    <h2 class="sec-title"><span class="lang-ar">الجدول الزمني للزفاف</span><span class="lang-en">Wedding Timeline</span></h2>
     <div class="timeline" id="timeline">
       <div class="tl-line"></div>
       <div class="tl-runner" id="tlRunner"><span></span></div>
@@ -98,27 +126,27 @@ https://raw.githubusercontent.com/moatazshabara/WEDDING3/main/WhatsApp_Image_202
       <div class="tl-item">
         <div class="tl-img"><img src="https://raw.githubusercontent.com/moatazshabara/WEDDING3/main/WhatsApp_Image_2026-09-08_at_4.01.35_AM-removebg-preview.webp" alt="" loading="lazy" onerror="this.style.visibility='hidden'"></div>
         <div class="tl-gap"></div>
-        <div class="tl-text"><div class="tl-time">٧:٠٠ مساءً</div><div class="tl-label">وصول الضيوف</div></div>
+        <div class="tl-text"><div class="tl-time"><span class="lang-ar">٧:٠٠ مساءً</span><span class="lang-en">7:00 PM</span></div><div class="tl-label"><span class="lang-ar">وصول الضيوف</span><span class="lang-en">Guests Arrival</span></div></div>
       </div>
       <div class="tl-item">
-        <div class="tl-text"><div class="tl-time">٧:٣٠ مساءً</div><div class="tl-label">دخول العروس</div></div>
+        <div class="tl-text"><div class="tl-time"><span class="lang-ar">٧:٣٠ مساءً</span><span class="lang-en">7:30 PM</span></div><div class="tl-label"><span class="lang-ar">دخول العروس</span><span class="lang-en">Bride's Entrance</span></div></div>
         <div class="tl-gap"></div>
         <div class="tl-img"><img src="https://raw.githubusercontent.com/moatazshabara/WEDDING3/main/WhatsApp_Image_2026-09-08_at_4.52.06_PM-removebg-preview.webp" alt="" loading="lazy" onerror="this.style.visibility='hidden'"></div>
       </div>
       <div class="tl-item">
         <div class="tl-img"><img src="https://raw.githubusercontent.com/moatazshabara/WEDDING3/main/WhatsApp_Image_2026-09-08_at_4.55.24_PM-removebg-preview.webp" alt="" loading="lazy" onerror="this.style.visibility='hidden'"></div>
         <div class="tl-gap"></div>
-        <div class="tl-text"><div class="tl-time">٨:٠٠ مساءً</div><div class="tl-label">صلاة العشاء</div></div>
+        <div class="tl-text"><div class="tl-time"><span class="lang-ar">٨:٠٠ مساءً</span><span class="lang-en">8:00 PM</span></div><div class="tl-label"><span class="lang-ar">صلاة العشاء</span><span class="lang-en">Isha Prayer</span></div></div>
       </div>
       <div class="tl-item">
-        <div class="tl-text"><div class="tl-time">٨:٣٠ مساءً</div><div class="tl-label">افتتاح البوفيه</div></div>
+        <div class="tl-text"><div class="tl-time"><span class="lang-ar">٨:٣٠ مساءً</span><span class="lang-en">8:30 PM</span></div><div class="tl-label"><span class="lang-ar">افتتاح البوفيه</span><span class="lang-en">Buffet Opens</span></div></div>
         <div class="tl-gap"></div>
         <div class="tl-img"><img src="https://raw.githubusercontent.com/moatazshabara/WEDDING3/main/WhatsApp_Image_2026-09-08_at_4.55.24_PM-removebg-preview.webp" alt="" loading="lazy" onerror="this.style.visibility='hidden'"></div>
       </div>
       <div class="tl-item">
         <div class="tl-img"><img src="https://raw.githubusercontent.com/moatazshabara/WEDDING3/main/WhatsApp_Image_2026-09-08_at_5.03.51_PM-removebg-preview.webp" alt="" loading="lazy" onerror="this.style.visibility='hidden'"></div>
         <div class="tl-gap"></div>
-        <div class="tl-text"><div class="tl-time">١٠:٠٠ مساءً</div><div class="tl-label">لتبدأ المتعة</div></div>
+        <div class="tl-text"><div class="tl-time"><span class="lang-ar">١٠:٠٠ مساءً</span><span class="lang-en">10:00 PM</span></div><div class="tl-label"><span class="lang-ar">لتبدأ المتعة</span><span class="lang-en">Let the Fun Begin</span></div></div>
       </div>
     </div>
   </section>
@@ -127,13 +155,13 @@ https://raw.githubusercontent.com/moatazshabara/WEDDING3/main/WhatsApp_Image_202
 
   <!-- العد التنازلي -->
   <section class="sec reveal">
-    <h2 class="sec-title">العد التنازلي</h2>
-    <p class="sub">حتى نلتقي في يومنا المميز</p>
+    <h2 class="sec-title"><span class="lang-ar">العد التنازلي</span><span class="lang-en">Countdown</span></h2>
+    <p class="sub"><span class="lang-ar">حتى نلتقي في يومنا المميز</span><span class="lang-en">Until we meet on our special day</span></p>
     <div class="count-grid" id="countdown">
-      <div class="count-card"><b id="cdDays">٠٠</b><span>يوم</span></div>
-      <div class="count-card"><b id="cdHours">٠٠</b><span>ساعة</span></div>
-      <div class="count-card"><b id="cdMinutes">٠٠</b><span>دقيقة</span></div>
-      <div class="count-card"><b id="cdSeconds">٠٠</b><span>ثانية</span></div>
+      <div class="count-card"><b id="cdDays">٠٠</b><span><span class="lang-ar">يوم</span><span class="lang-en">Days</span></span></div>
+      <div class="count-card"><b id="cdHours">٠٠</b><span><span class="lang-ar">ساعة</span><span class="lang-en">Hours</span></span></div>
+      <div class="count-card"><b id="cdMinutes">٠٠</b><span><span class="lang-ar">دقيقة</span><span class="lang-en">Minutes</span></span></div>
+      <div class="count-card"><b id="cdSeconds">٠٠</b><span><span class="lang-ar">ثانية</span><span class="lang-en">Seconds</span></span></div>
     </div>
   </section>
 
@@ -141,47 +169,47 @@ https://raw.githubusercontent.com/moatazshabara/WEDDING3/main/WhatsApp_Image_202
 
   <!-- المكان -->
   <section class="sec reveal">
-    <h2 class="sec-title">مكان الاحتفال</h2>
-    <p class="venue">نادي القوات المسلحة — قاعة «Marry me»</p>
-    <p class="text small">رأس البر، دمياط</p>
+    <h2 class="sec-title"><span class="lang-ar">مكان الاحتفال</span><span class="lang-en">Venue</span></h2>
+    <p class="venue"><span class="lang-ar">نادي القوات المسلحة — قاعة «Marry me»</span><span class="lang-en">Armed Forces Club — “Marry me” Hall</span></p>
+    <p class="text small"><span class="lang-ar">رأس البر، دمياط</span><span class="lang-en">Ras El Bar, Damietta</span></p>
     <img class="venue-img" src="https://raw.githubusercontent.com/moatazshabara/WEDDING3/main/WhatsApp_Image_2026-09-08_at_6.21.51_PM-crop.webp" alt="" loading="lazy" onerror="this.style.display='none'">
-    <div class="map-box"><iframe id="mapFrame" title="خريطة الموقع" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-    <a id="mapBtn" class="btn" href="#" target="_blank" rel="noopener">الوصول للقاعة</a>
+    <div class="map-box"><iframe id="mapFrame" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    <a id="mapBtn" class="btn" href="#" target="_blank" rel="noopener"><span class="lang-ar">الوصول للقاعة</span><span class="lang-en">Get Directions</span></a>
   </section>
 
   <div class="divider" aria-hidden="true"><span></span><i></i><span></span></div>
 
   <!-- تأكيد الحضور -->
   <section class="sec reveal" id="rsvp">
-    <h2 class="sec-title">هل ستشرفوننا؟</h2>
-    <p class="sub">نرجو تأكيد الحضور قبل الموعد بأسبوع.</p>
+    <h2 class="sec-title"><span class="lang-ar">هل ستشرفوننا؟</span><span class="lang-en">Will you join us?</span></h2>
+    <p class="sub"><span class="lang-ar">نرجو تأكيد الحضور قبل الموعد بأسبوع.</span><span class="lang-en">Kindly confirm your attendance one week before the date.</span></p>
     <form id="rsvpForm" class="card form" autocomplete="off">
-      <label class="field"><span>الاسم</span>
+      <label class="field"><span><span class="lang-ar">الاسم</span><span class="lang-en">Name</span></span>
         <input type="text" name="name" required maxlength="120" autocomplete="name">
       </label>
-      <div class="field"><span>هل ستشرفوننا بحضوركم؟</span>
+      <div class="field"><span><span class="lang-ar">هل ستشرفوننا بحضوركم؟</span><span class="lang-en">Will you attend?</span></span>
         <div class="choices">
-          <label><input type="radio" name="status" value="attending" checked><em>سأحضر بكل سرور</em></label>
-          <label><input type="radio" name="status" value="declined"><em>أعتذر عن الحضور</em></label>
+          <label><input type="radio" name="status" value="attending" checked><em><span class="lang-ar">سأحضر بكل سرور</span><span class="lang-en">Gladly attending</span></em></label>
+          <label><input type="radio" name="status" value="declined"><em><span class="lang-ar">أعتذر عن الحضور</span><span class="lang-en">Sorry, can't make it</span></em></label>
         </div>
       </div>
-      <label class="field"><span>تهنئة للعروسين</span>
+      <label class="field"><span><span class="lang-ar">تهنئة للعروسين</span><span class="lang-en">Wishes for the couple</span></span>
         <textarea name="message" rows="3" maxlength="600"></textarea>
       </label>
-      <button type="submit" class="btn block">إرسال التأكيد</button>
-      <p id="rsvpMsg" class="form-msg" hidden>شكراً لكم — تم تجهيز ردكم، أكملوا الإرسال من واتساب.</p>
+      <button type="submit" class="btn block"><span class="lang-ar">إرسال التأكيد</span><span class="lang-en">Send confirmation</span></button>
+      <p id="rsvpMsg" class="form-msg" hidden><span class="lang-ar">شكراً لكم — تم تجهيز ردكم، أكملوا الإرسال من واتساب.</span><span class="lang-en">Thank you — your reply is ready, please complete sending via WhatsApp.</span></p>
     </form>
   </section>
 
   <!-- الختام (خلفية صورة) -->
   <section class="ending" style="background-image:url('https://raw.githubusercontent.com/moatazshabara/WEDDING3/main/B20D1599-6455-4B98-8EE9-8A5FB2ADE06F-crop.webp')">
     <div class="ending-in reveal">
-      <h2 class="end-title">شكرًا لمشاركتكم فرحتنا</h2>
+      <h2 class="end-title"><span class="lang-ar">شكرًا لمشاركتكم فرحتنا</span><span class="lang-en">Thank you for sharing our joy</span></h2>
       <div class="end-orn" aria-hidden="true">✾</div>
-      <p class="end-msg">وجودكم معنا ودعواتكم الطيبة هما أجمل هدية لنا،<br>ومشاركتكم يومنا تجعل فرحتنا أجمل وأكمل.</p>
-      <p class="end-msg second">نسعد بأن تجمعنا بكم هذه اللحظة الجميلة،<br>ونرجو أن يبقى هذا اليوم ذكرى دافئة في قلوبنا جميعًا.</p>
-      <p class="end-final">ننتظركم بكل حب</p>
-      <p class="end-names">معتز و إسراء</p>
+      <p class="end-msg"><span class="lang-ar">وجودكم معنا ودعواتكم الطيبة هما أجمل هدية لنا،<br>ومشاركتكم يومنا تجعل فرحتنا أجمل وأكمل.</span><span class="lang-en">Your presence and kind prayers are the greatest gift to us, and sharing our day makes our joy more beautiful and complete.</span></p>
+      <p class="end-msg second"><span class="lang-ar">نسعد بأن تجمعنا بكم هذه اللحظة الجميلة،<br>ونرجو أن يبقى هذا اليوم ذكرى دافئة في قلوبنا جميعًا.</span><span class="lang-en">We are delighted to share this beautiful moment with you, and hope this day remains a warm memory in all our hearts.</span></p>
+      <p class="end-final"><span class="lang-ar">ننتظركم بكل حب</span><span class="lang-en">We await you with all our love</span></p>
+      <p class="end-names"><span class="lang-ar">معتز و إسراء</span><span class="lang-en">Moataz &amp; Israa</span></p>
     </div>
   </section>
 
@@ -189,16 +217,16 @@ https://raw.githubusercontent.com/moatazshabara/WEDDING3/main/WhatsApp_Image_202
   <footer class="brand" style="background-image:url('https://raw.githubusercontent.com/moatazshabara/WEDDING3/main/0A521EC7-8CB8-43DA-A787-46DECE49E30B-crop.webp')">
     <div class="glass" aria-hidden="true"><i class="beam"></i></div>
     <img class="brand-logo" src="https://raw.githubusercontent.com/moatazshabara/WEDDING3/main/WhatsApp_Image_2026-08-31_at_1.28.33_PM-removebg-preview.webp" alt="" loading="lazy" onerror="this.style.display='none'">
-    <p>تريد دعوة رقمية مثل هذه لمناسبتك؟</p>
+    <p><span class="lang-ar">تريد دعوة رقمية مثل هذه لمناسبتك؟</span><span class="lang-en">Want a digital invitation like this for your occasion?</span></p>
     <a id="footerWa" class="btn small wa" href="#" target="_blank" rel="noopener">
       <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a9.9 9.9 0 0 0-8.5 15l-1.3 4.8 4.9-1.3A9.9 9.9 0 1 0 12 2zm0 1.8a8.1 8.1 0 1 1-4.2 15l-.3-.2-2.9.8.8-2.8-.2-.3A8.1 8.1 0 0 1 12 3.8zm-3.4 4c-.2 0-.5.1-.7.4-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.7 4.2 3.7 2.1.8 2.5.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3s-1.4-.7-1.6-.8c-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1-.2-.1-1-.4-2-1.2-.7-.6-1.2-1.4-1.4-1.7-.1-.2 0-.3.1-.4l.4-.5.3-.5v-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.4z"/></svg>
-      <span>تواصل معنا على واتساب</span>
+      <span><span class="lang-ar">تواصل معنا على واتساب</span><span class="lang-en">Contact us on WhatsApp</span></span>
     </a>
   </footer>
 </main>
 
-<button type="button" id="scrollBtn" class="fab fab-scroll" aria-label="تشغيل التمرير التلقائي" hidden>▶</button>
-<button type="button" id="musicBtn" class="fab fab-music" aria-label="تشغيل الموسيقى" hidden>♪</button>
+<button type="button" id="scrollBtn" class="fab fab-scroll" aria-label="Auto scroll" hidden>▶</button>
+<button type="button" id="musicBtn" class="fab fab-music" aria-label="Music" hidden>♪</button>
 <audio id="bgMusic" loop preload="none"></audio>
 
 <noscript>هذه الدعوة تحتاج تفعيل JavaScript.</noscript>
