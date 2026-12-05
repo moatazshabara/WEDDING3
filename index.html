@@ -9,6 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="حفل زفاف معتز &amp; إسراء">
 <meta property="og:description" content="بانتظار حضوركم">
+<link rel="icon" href="https://raw.githubusercontent.com/moatazshabara/WEDDING3/main/WhatsApp_Image_2026-08-31_at_1.28.33_PM-removebg-preview.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700&family=Reem+Kufi:wght@400;600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
@@ -16,29 +17,22 @@
 </head>
 <body>
 
-<!-- شاشة الفتح (ضرورية لتشغيل الموسيقى لأن المتصفح يمنع التشغيل التلقائي) -->
+<!-- مقدمة الظرف (فيديو الفتح) -->
 <div id="intro" class="intro">
-  <div class="intro-box">
-    <div class="intro-names">معتز <span>&amp;</span> إسراء</div>
-    <p class="intro-sub">دعوة لحضور حفل زفافنا</p>
-    <button id="openBtn" class="btn" type="button">اضغط لفتح الدعوة</button>
-  </div>
+  <video id="introVideo" class="intro-video" muted playsinline preload="auto"></video>
+  <button id="openBtn" class="intro-btn" type="button">اضغط لفتح الدعوة</button>
 </div>
 
 <main id="invite" class="invite" hidden>
 
-  <!-- الغلاف -->
+  <!-- الغلاف: فيديو + الأسماء -->
   <section class="hero">
     <video id="heroVideo" class="hero-video" muted loop playsinline preload="auto"></video>
-    <div class="hero-veil"></div>
-    <div class="hero-content">
-      <div class="hero-title">حفل زفاف</div>
-      <div class="hero-name">معتز</div>
-      <div class="hero-and">و</div>
-      <div class="hero-name">إسراء</div>
-      <div class="hero-date">١٤ يناير ٢٠٢٧</div>
-    </div>
-    <div class="scroll-hint" aria-hidden="true">⌄</div>
+    <div class="ht ht-title" style="--x:-0.52%;--y:-23.77%">حفل زفاف</div>
+    <div class="ht ht-name"  style="--x:13.01%;--y:-14.24%">معتز</div>
+    <div class="ht ht-and"   style="--x:-0.51%;--y:-13.59%">و</div>
+    <div class="ht ht-name"  style="--x:-14.63%;--y:-14.42%">إسراء</div>
+    <div class="ht ht-date"  style="--x:-0.26%;--y:-4.91%">14 يناير 2027</div>
   </section>
 
   <div class="divider" aria-hidden="true"><span></span><i></i><span></span></div>
@@ -79,7 +73,7 @@
 
   <div class="divider" aria-hidden="true"><span></span><i></i><span></span></div>
 
-  <!-- الجدول الزمني (عدّل الأوقات حسب برنامجكم) -->
+  <!-- الجدول الزمني: الصور على الجانب المقابل للنص (عدّل الأوقات) -->
   <section class="sec reveal">
     <h2 class="sec-title">الجدول الزمني للزفاف</h2>
     <div class="timeline" id="timeline">
@@ -87,19 +81,28 @@
       <div class="tl-runner" id="tlRunner"><span></span></div>
 
       <div class="tl-item">
+        <div class="tl-img"><img src="https://raw.githubusercontent.com/moatazshabara/WEDDING3/main/WhatsApp_Image_2026-09-08_at_4.01.35_AM-removebg-preview.webp" alt="" loading="lazy" onerror="this.style.visibility='hidden'"></div>
+        <div class="tl-gap"></div>
         <div class="tl-text"><div class="tl-time">٧:٠٠ مساءً</div><div class="tl-label">وصول الضيوف</div></div>
-        <div class="tl-gap"></div><div class="tl-empty"></div>
       </div>
-      <div class="tl-item alt">
-        <div class="tl-empty"></div><div class="tl-gap"></div>
-        <div class="tl-text"><div class="tl-time">٧:٣٠ مساءً</div><div class="tl-label">دخول العروسين</div></div>
+      <div class="tl-item">
+        <div class="tl-text"><div class="tl-time">٧:٣٠ مساءً</div><div class="tl-label">دخول العروس</div></div>
+        <div class="tl-gap"></div>
+        <div class="tl-img"><img src="https://raw.githubusercontent.com/moatazshabara/WEDDING3/main/WhatsApp_Image_2026-09-08_at_4.52.06_PM-removebg-preview.webp" alt="" loading="lazy" onerror="this.style.visibility='hidden'"></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-img"><img src="https://raw.githubusercontent.com/moatazshabara/WEDDING3/main/WhatsApp_Image_2026-09-08_at_4.55.24_PM-removebg-preview.webp" alt="" loading="lazy" onerror="this.style.visibility='hidden'"></div>
+        <div class="tl-gap"></div>
+        <div class="tl-text"><div class="tl-time">٨:٠٠ مساءً</div><div class="tl-label">صلاة العشاء</div></div>
       </div>
       <div class="tl-item">
         <div class="tl-text"><div class="tl-time">٨:٣٠ مساءً</div><div class="tl-label">افتتاح البوفيه</div></div>
-        <div class="tl-gap"></div><div class="tl-empty"></div>
+        <div class="tl-gap"></div>
+        <div class="tl-img"><img src="https://raw.githubusercontent.com/moatazshabara/WEDDING3/main/WhatsApp_Image_2026-09-08_at_4.55.24_PM-removebg-preview.webp" alt="" loading="lazy" onerror="this.style.visibility='hidden'"></div>
       </div>
-      <div class="tl-item alt">
-        <div class="tl-empty"></div><div class="tl-gap"></div>
+      <div class="tl-item">
+        <div class="tl-img"><img src="https://raw.githubusercontent.com/moatazshabara/WEDDING3/main/WhatsApp_Image_2026-09-08_at_5.03.51_PM-removebg-preview.webp" alt="" loading="lazy" onerror="this.style.visibility='hidden'"></div>
+        <div class="tl-gap"></div>
         <div class="tl-text"><div class="tl-time">١٠:٠٠ مساءً</div><div class="tl-label">لتبدأ المتعة</div></div>
       </div>
     </div>
@@ -126,6 +129,7 @@
     <h2 class="sec-title">مكان الاحتفال</h2>
     <p class="venue">نادي القوات المسلحة — قاعة «Marry me»</p>
     <p class="text small">رأس البر، دمياط</p>
+    <img class="venue-img" src="https://raw.githubusercontent.com/moatazshabara/WEDDING3/main/WhatsApp_Image_2026-09-08_at_6.21.51_PM-crop.webp" alt="" loading="lazy" onerror="this.style.display='none'">
     <div class="map-box"><iframe id="mapFrame" title="خريطة الموقع" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
     <a id="mapBtn" class="btn" href="#" target="_blank" rel="noopener">الوصول للقاعة</a>
   </section>
@@ -154,23 +158,30 @@
     </form>
   </section>
 
-  <!-- الختام -->
-  <section class="ending reveal">
-    <h2 class="end-title">شكرًا لمشاركتكم فرحتنا</h2>
-    <div class="end-orn" aria-hidden="true">✾</div>
-    <p class="end-msg">وجودكم معنا ودعواتكم الطيبة هما أجمل هدية لنا،<br>ومشاركتكم يومنا تجعل فرحتنا أجمل وأكمل.</p>
-    <p class="end-final">ننتظركم بكل حب</p>
-    <p class="end-names">معتز و إسراء</p>
+  <!-- الختام (خلفية صورة) -->
+  <section class="ending" style="background-image:url('https://raw.githubusercontent.com/moatazshabara/WEDDING3/main/B20D1599-6455-4B98-8EE9-8A5FB2ADE06F-crop.webp')">
+    <div class="ending-in reveal">
+      <h2 class="end-title">شكرًا لمشاركتكم فرحتنا</h2>
+      <div class="end-orn" aria-hidden="true">✾</div>
+      <p class="end-msg">وجودكم معنا ودعواتكم الطيبة هما أجمل هدية لنا،<br>ومشاركتكم يومنا تجعل فرحتنا أجمل وأكمل.</p>
+      <p class="end-msg second">نسعد بأن تجمعنا بكم هذه اللحظة الجميلة،<br>ونرجو أن يبقى هذا اليوم ذكرى دافئة في قلوبنا جميعًا.</p>
+      <p class="end-final">ننتظركم بكل حب</p>
+      <p class="end-names">معتز و إسراء</p>
+    </div>
   </section>
 
   <!-- الفوتر: دعوات رقمية مشابهة -->
-  <footer class="footer">
+  <footer class="brand" style="background-image:url('https://raw.githubusercontent.com/moatazshabara/WEDDING3/main/0A521EC7-8CB8-43DA-A787-46DECE49E30B-crop.webp')">
+    <div class="glass" aria-hidden="true"><i class="beam"></i></div>
+    <img class="brand-logo" src="https://raw.githubusercontent.com/moatazshabara/WEDDING3/main/WhatsApp_Image_2026-08-31_at_1.28.33_PM-removebg-preview.webp" alt="" loading="lazy" onerror="this.style.display='none'">
     <p>تريد دعوة رقمية مثل هذه لمناسبتك؟</p>
-    <a id="footerWa" class="btn small" href="#" target="_blank" rel="noopener">تواصل معنا على واتساب</a>
+    <a id="footerWa" class="btn small wa" href="#" target="_blank" rel="noopener">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a9.9 9.9 0 0 0-8.5 15l-1.3 4.8 4.9-1.3A9.9 9.9 0 1 0 12 2zm0 1.8a8.1 8.1 0 1 1-4.2 15l-.3-.2-2.9.8.8-2.8-.2-.3A8.1 8.1 0 0 1 12 3.8zm-3.4 4c-.2 0-.5.1-.7.4-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.7 4.2 3.7 2.1.8 2.5.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3s-1.4-.7-1.6-.8c-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1-.2-.1-1-.4-2-1.2-.7-.6-1.2-1.4-1.4-1.7-.1-.2 0-.3.1-.4l.4-.5.3-.5v-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.4z"/></svg>
+      <span>تواصل معنا على واتساب</span>
+    </a>
   </footer>
 </main>
 
-<!-- أزرار عائمة -->
 <button type="button" id="scrollBtn" class="fab fab-scroll" aria-label="تشغيل التمرير التلقائي" hidden>▶</button>
 <button type="button" id="musicBtn" class="fab fab-music" aria-label="تشغيل الموسيقى" hidden>♪</button>
 <audio id="bgMusic" loop preload="none"></audio>
